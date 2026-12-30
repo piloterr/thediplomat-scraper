@@ -1,22 +1,22 @@
 <p align="center">
-  <a href="https://www.piloterr.com"><img src="images/banner.png" alt="The Diplomat Scraper API by Piloterr – scrape The Diplomat data as JSON" width="100%"></a>
+  <a href="https://www.piloterr.com?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=thediplomat-scraper"><img src="images/banner.png" alt="The Diplomat Scraper API by Piloterr – scrape The Diplomat data as JSON" width="100%"></a>
 </p>
 
 # The Diplomat Scraper API
 
-[![Discord](https://img.shields.io/badge/Discord-Join%20the%20community-5865F2?logo=discord&logoColor=white)](https://discord.gg/CFj3ph8aHU) [![Get API key](https://img.shields.io/badge/Piloterr-Get%20a%20free%20API%20key-111827)](https://app.piloterr.com) [![API docs](https://img.shields.io/badge/Docs-OpenAPI-0EA5E9)](https://app.piloterr.com/openapi) [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
+[![Discord](https://img.shields.io/badge/Discord-Join%20the%20community-5865F2?logo=discord&logoColor=white)](https://discord.gg/CFj3ph8aHU) [![Get API key](https://img.shields.io/badge/Piloterr-Get%20a%20free%20API%20key-111827)](https://app.piloterr.com/register?utm_source=github&utm_medium=referral&utm_campaign=thediplomat-scraper) [![API docs](https://img.shields.io/badge/Docs-OpenAPI-0EA5E9)](https://app.piloterr.com/openapi) [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 
 The **Piloterr The Diplomat Scraper API** lets you extract public data from The Diplomat as **clean, structured JSON** — no proxies, headless browsers or HTML parsing to maintain. Endpoints available in production:
 
-- **The Diplomat Article API** — Read one The Diplomat story: headline, byline, timestamps, and paragraphs.
-- **The Diplomat Search API** — List The Diplomat stories from the front page or a keyword.
+- **The Diplomat Article API** — Returns one article from The Diplomat, the Asia-Pacific affairs magazine, from its URL: title, authors, dates, image and text.
+- **The Diplomat Search API** — Lists stories from The Diplomat, the Asia-Pacific magazine, from its front page or a page URL, with an optional title keyword.
 
 Use it for media monitoring, news aggregation, sentiment analysis, market intelligence or grounding LLM answers with fresh articles.
 
 | Endpoint | Path | Credits | What you get |
 |---|---|---|---|
-| [The Diplomat Article API](#the-diplomat-article-api) | `/v2/thediplomat/article` | 100 | Read one The Diplomat story |
-| [The Diplomat Search API](#the-diplomat-search-api) | `/v2/thediplomat/search` | 100 | List The Diplomat stories from the front page or a keyword. |
+| [The Diplomat Article API](#the-diplomat-article-api) | `/v2/thediplomat/article` | 100 | Returns one article from The Diplomat, the Asia-Pacific affairs magazine, from its URL |
+| [The Diplomat Search API](#the-diplomat-search-api) | `/v2/thediplomat/search` | 100 | Lists stories from The Diplomat, the Asia-Pacific magazine, from its front page or a page URL, with an optional title keyword. |
 
 ## Table of contents
 
@@ -33,7 +33,7 @@ Use it for media monitoring, news aggregation, sentiment analysis, market intell
 
 ## How it works
 
-1. **Create a free Piloterr account** and copy your API key from the [dashboard](https://app.piloterr.com).
+1. **Create a free Piloterr account** and copy your API key from the [dashboard](https://app.piloterr.com/register?utm_source=github&utm_medium=referral&utm_campaign=thediplomat-scraper).
 2. **Send a `GET` (or `POST`) request** to `https://api.piloterr.com/v2/...` with the header `x-api-key: YOUR_API_KEY`.
 3. **Receive structured JSON** — Piloterr handles rendering, proxies, retries and parsing.
 
@@ -47,7 +47,7 @@ pip install requests        # Python
 
 ## The Diplomat Article API
 
-Read one The Diplomat story: headline, byline, timestamps, and paragraphs.
+Returns one article from The Diplomat, the Asia-Pacific affairs magazine, from its URL: title, authors, dates, image and text.
 
 `GET | POST https://api.piloterr.com/v2/thediplomat/article` · **100 credits per request** · [Full reference](https://app.piloterr.com/openapi)
 
@@ -55,7 +55,7 @@ Read one The Diplomat story: headline, byline, timestamps, and paragraphs.
 
 | Parameter | Type | Required | Description |
 |---|---|---|---|
-| `query` | string | ✅ | The Diplomat article URL. |
+| `query` | string | ✅ | URL of an article on thediplomat.com, or its path starting with a slash. |
 
 ### Python example
 
@@ -68,7 +68,7 @@ response = requests.get(
     "https://api.piloterr.com/v2/thediplomat/article",
     headers={"x-api-key": os.environ["PILOTERR_API_KEY"]},
     params={
-        "query": "https://thediplomat.com/2026/12/what-australians-think-about-china-and-the-us/",
+        "query": "https://thediplomat.com/2026/12/philippines-reiterates-its-sabah-claim/",
     },
     timeout=120,
 )
@@ -84,15 +84,16 @@ print(json.dumps(data, indent=2, ensure_ascii=False)[:2000])
 type TheDiplomatArticle = {
   url?: string;
   title?: string;
-  authors?: string[];
   image_url?: string;
   paragraphs?: string[];
+  updated_at?: string;
   description?: string;
   published_at?: string;
+  authors?: string[];
 };
 
 const params = new URLSearchParams({
-  "query": "https://thediplomat.com/2026/12/what-australians-think-about-china-and-the-us/",
+  "query": "https://thediplomat.com/2026/12/philippines-reiterates-its-sabah-claim/",
 });
 
 const response = await fetch(`https://api.piloterr.com/v2/thediplomat/article?${params}`, {
@@ -113,7 +114,7 @@ POST https://api.piloterr.com/v2/thediplomat/article
 x-api-key: YOUR_API_KEY
 Content-Type: application/json
 
-{"query": "https://thediplomat.com/2026/12/what-australians-think-about-china-and-the-us/"}
+{"query": "https://thediplomat.com/2026/12/philippines-reiterates-its-sabah-claim/"}
 ```
 </details>
 
@@ -123,18 +124,16 @@ Example response from the API reference, abridged — real values depend on the 
 
 ```json
 {
-  "url": "https://thediplomat.com/2026/12/what-australians-think-about-china-and-the-us/",
-  "title": "What Australians Think About China and the US",
-  "authors": [
-    "example"
-  ],
-  "image_url": "https://thediplomat.com/wp-content/uploads/2025/10/sizes/td-story-s-2/thediplomat_2025-10-27-232415.jpg",
+  "url": "https://thediplomat.com/2026/12/would-japan-fight-in-a-taiwan-strait-war/",
+  "title": "Would Japan Fight in a Taiwan Strait War?",
+  "image_url": "https://thediplomat.com/wp-content/uploads/2022/12/sizes/td-story-s-2/thediplomat_2022-12-23-161715.jpg",
   "paragraphs": [
-    "An ongoing reassessment of the U.S. has not eased Australian security concerns about China, based on new survey data from UTS:ACRI.",
-    "U.S. President Donald Trump and Australian Prime Minister Anthony Albanese show members of the media a signed agreement on critical miner…"
+    "What would Japan actually do if China moved to invade Taiwan? And in a clash between two superpowers, would Japan’s contribution matter?",
+    "For the first time ever, Japanese Prime Minister Takaichi Sanae openly admitted that a Taiwan Strait crisis might rise to the level of a …"
   ],
-  "description": "An ongoing reassessment of the U.S. has not eased Australian security concerns about China, based on new survey data from UTS:ACRI.",
-  "published_at": "2026-12-05T03:03:00Z"
+  "updated_at": "2026-12-10T03:03:56Z",
+  "description": "What would Japan actually do if China moved to invade Taiwan? And in a clash between two superpowers, would Japan’s contribution matter?",
+  "published_at": "2026-12-07T22:36:00Z"
 }
 ```
 
@@ -142,17 +141,18 @@ Example response from the API reference, abridged — real values depend on the 
 
 | Field | Type | Description |
 |---|---|---|
-| `url` | string |  |
-| `title` | string |  |
-| `authors` | string[] |  |
-| `image_url` | string |  |
-| `paragraphs` | string[] |  |
-| `description` | string |  |
-| `published_at` | string |  |
+| `url` | string | URL of the article read. |
+| `title` | string | Article headline. |
+| `image_url` | string | Main image of the article. |
+| `paragraphs` | string[] | Text of the article, one item per paragraph. |
+| `updated_at` | string | Last modification date and time in ISO 8601. |
+| `description` | string | Summary the page gives for the article. |
+| `published_at` | string | Publication date and time in ISO 8601. |
+| `authors` | string[] | Author names, when the page gives them. |
 
 ## The Diplomat Search API
 
-List The Diplomat stories from the front page or a keyword.
+Lists stories from The Diplomat, the Asia-Pacific magazine, from its front page or a page URL, with an optional title keyword.
 
 `GET | POST https://api.piloterr.com/v2/thediplomat/search` · **100 credits per request** · [Full reference](https://app.piloterr.com/openapi)
 
@@ -160,8 +160,8 @@ List The Diplomat stories from the front page or a keyword.
 
 | Parameter | Type | Required | Description |
 |---|---|---|---|
-| `query` | string | — | Keyword, a The Diplomat URL, or empty for the front page. |
-| `page` | number | — | Page number. Starts at 1. |
+| `query` | string | — | Keyword matched against story titles, or the URL of a page on thediplomat.com. Empty reads the front page. |
+| `page` | number | — | Page of 20 stories, starting at 1. |
 
 ### Python example
 
@@ -174,7 +174,7 @@ response = requests.get(
     "https://api.piloterr.com/v2/thediplomat/search",
     headers={"x-api-key": os.environ["PILOTERR_API_KEY"]},
     params={
-        "query": "https://thediplomat.com",
+        "query": "China",
     },
     timeout=120,
 )
@@ -203,7 +203,7 @@ type TheDiplomatSearch = {
 };
 
 const params = new URLSearchParams({
-  "query": "https://thediplomat.com",
+  "query": "China",
 });
 
 const response = await fetch(`https://api.piloterr.com/v2/thediplomat/search?${params}`, {
@@ -224,7 +224,7 @@ POST https://api.piloterr.com/v2/thediplomat/search
 x-api-key: YOUR_API_KEY
 Content-Type: application/json
 
-{"query": "https://thediplomat.com"}
+{"query": "China"}
 ```
 </details>
 
@@ -236,9 +236,14 @@ Example response from the API reference, abridged — real values depend on the 
 {
   "results": [
     {
-      "url": "https://thediplomat.com/2026/12/what-australians-think-about-china-and-the-us/",
-      "title": "What Australians Think About China and the US",
-      "image_url": "https://thediplomat.com/wp-content/uploads/2025/10/sizes/td-story-s-2/thediplomat_2025-10-27-232415.jpg"
+      "url": "https://thediplomat.com/2026/12/chinas-ai-rollout-transformation-or-bubble/",
+      "title": "China’s AI Rollout: Transformation or Bubble?",
+      "image_url": "https://thediplomat.com/wp-content/uploads/2024/07/sizes/thumbnail/thediplomat_2024-07-22-133143.jpg"
+    },
+    {
+      "url": "https://thediplomat.com/2026/12/what-did-thailands-war-on-cambodian-scams-achieve/",
+      "title": "What Did Thailand’s War on Cambodian Scams Achieve?",
+      "image_url": "https://thediplomat.com/wp-content/uploads/2026/12/sizes/thumbnail/thediplomat_2026-12-24-223035.jpg"
     }
   ],
   "pagination": {
@@ -255,11 +260,11 @@ Example response from the API reference, abridged — real values depend on the 
 
 | Field | Type | Description |
 |---|---|---|
-| `results[]` | object[] |  |
+| `results[]` | object[] | Stories found, each with title, url and, when shown, image_url. |
 | `results[].url` | string |  |
 | `results[].title` | string |  |
 | `results[].image_url` | string |  |
-| `pagination` | object |  |
+| `pagination` | object | page, per_page (stories returned), total_results, total_pages and next. |
 | `pagination.next` | null |  |
 | `pagination.page` | integer |  |
 | `pagination.per_page` | integer |  |
@@ -293,7 +298,7 @@ Ready-to-run examples live in the [`examples/`](examples) folder. Each one reads
 - **No infrastructure** — no proxies, headless browsers or CAPTCHA solving to run yourself.
 - **Structured JSON** — stable, documented fields instead of brittle HTML selectors.
 - **Pay per request** — transparent credit cost per endpoint, failed requests are retried for you.
-- **One API key, hundreds of sources** — The Diplomat plus many other e-commerce, search and company data endpoints in the [Piloterr library](https://www.piloterr.com/library).
+- **One API key, hundreds of sources** — The Diplomat plus many other e-commerce, search and company data endpoints in the [Piloterr library](https://www.piloterr.com/library?utm_source=github&utm_medium=referral&utm_campaign=thediplomat-scraper).
 - **Any language** — plain HTTPS + JSON, with examples for Python, TypeScript, cURL, PHP, C#, Go, Java, Ruby and Node.js.
 - **Run it over a list** — [Piloterr Dataflow](https://github.com/piloterr/dataflow) calls this API for every row of a CSV or a list, once or on a schedule, and returns the results as a file, an alert or a webhook.
 
@@ -309,11 +314,11 @@ No. Piloterr handles rendering, proxy rotation and retries on its side. You only
 
 ### How much does a request cost?
 
-Credits per call: `/v2/thediplomat/article` **100**, `/v2/thediplomat/search` **100**. See the [Piloterr website](https://www.piloterr.com) for plans.
+Credits per call: `/v2/thediplomat/article` **100**, `/v2/thediplomat/search` **100**. See the [Piloterr website](https://www.piloterr.com?utm_source=github&utm_medium=referral&utm_campaign=thediplomat-scraper) for plans.
 
 ### What data does the The Diplomat API return?
 
-Each endpoint returns structured JSON: **The Diplomat Article** — `url`, `title`, `authors`, `image_url`, `paragraphs`, `description`; **The Diplomat Search** — `results[]`, `results[].url`, `results[].title`, `results[].image_url`, `pagination`, `pagination.next`.
+Each endpoint returns structured JSON: **The Diplomat Article** — `url`, `title`, `image_url`, `paragraphs`, `updated_at`, `description`; **The Diplomat Search** — `results[]`, `results[].url`, `results[].title`, `results[].image_url`, `pagination`, `pagination.next`.
 
 ### How do I paginate The Diplomat results?
 
@@ -352,20 +357,20 @@ Use Piloterr from your own language with a typed client:
 ## Support
 
 - 💬 Join the [Piloterr Discord](https://discord.gg/CFj3ph8aHU) to ask questions and share what you build.
-- 📚 Browse the [API reference (OpenAPI)](https://app.piloterr.com/openapi) and the [Piloterr library](https://www.piloterr.com/library).
-- 🔑 [Get your API key](https://app.piloterr.com).
+- 📚 Browse the [API reference (OpenAPI)](https://app.piloterr.com/openapi) and the [Piloterr library](https://www.piloterr.com/library?utm_source=github&utm_medium=referral&utm_campaign=thediplomat-scraper).
+- 🔑 [Get your API key](https://app.piloterr.com/register?utm_source=github&utm_medium=referral&utm_campaign=thediplomat-scraper).
 
 ---
 
 <p align="center">
-  <a href="https://www.piloterr.com">
+  <a href="https://www.piloterr.com?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=thediplomat-scraper">
     <picture>
       <source media="(prefers-color-scheme: dark)" srcset="images/logo-dark.svg">
       <img src="images/logo.svg" alt="Piloterr" height="32">
     </picture>
   </a>
   <br>
-  <sub>Built by <a href="https://www.piloterr.com">Piloterr</a> — web scraping APIs for e-commerce, search, real estate and more, one API key.</sub>
+  <sub>Built by <a href="https://www.piloterr.com?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=thediplomat-scraper">Piloterr</a> — web scraping APIs for e-commerce, search, real estate and more, one API key.</sub>
 </p>
 
 <sub>The Diplomat is a trademark of its respective owner. This repository is not affiliated with or endorsed by The Diplomat. Examples are released under the MIT license.</sub>

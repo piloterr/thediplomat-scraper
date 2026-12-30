@@ -14,7 +14,7 @@ public class ArticleExample {
     }
 
     public static void main(String[] args) throws Exception {
-        String query = "query=" + enc("https://thediplomat.com/2026/12/what-australians-think-about-china-and-the-us/");
+        String query = "query=" + enc("https://thediplomat.com/2026/12/philippines-reiterates-its-sabah-claim/");
 
         HttpRequest request = HttpRequest.newBuilder()
             .uri(URI.create("https://api.piloterr.com/v2/thediplomat/article?" + query))

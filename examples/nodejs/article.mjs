@@ -2,7 +2,7 @@
 // Usage: PILOTERR_API_KEY=your-key node article.mjs
 
 const params = new URLSearchParams({
-  "query": "https://thediplomat.com/2026/12/what-australians-think-about-china-and-the-us/",
+  "query": "https://thediplomat.com/2026/12/philippines-reiterates-its-sabah-claim/",
 });
 
 const response = await fetch(`https://api.piloterr.com/v2/thediplomat/article?${params}`, {

@@ -15,7 +15,7 @@ import (
 
 func main() {
 	params := url.Values{}
-	params.Set("query", "https://thediplomat.com/2026/12/what-australians-think-about-china-and-the-us/")
+	params.Set("query", "https://thediplomat.com/2026/12/philippines-reiterates-its-sabah-claim/")
 
 	req, _ := http.NewRequest("GET", "https://api.piloterr.com/v2/thediplomat/article?"+params.Encode(), nil)
 	req.Header.Set("x-api-key", os.Getenv("PILOTERR_API_KEY"))

@@ -5,4 +5,4 @@ set -euo pipefail
 
 curl -sS --fail-with-body -G "https://api.piloterr.com/v2/thediplomat/article" \
   -H "x-api-key: ${PILOTERR_API_KEY}" \
-  --data-urlencode query=https://thediplomat.com/2026/12/what-australians-think-about-china-and-the-us/
+  --data-urlencode query=https://thediplomat.com/2026/12/philippines-reiterates-its-sabah-claim/

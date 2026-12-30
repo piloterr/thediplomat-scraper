@@ -3,7 +3,7 @@
 // Usage: PILOTERR_API_KEY=your-key php article.php
 
 $params = http_build_query([
-    'query' => 'https://thediplomat.com/2026/12/what-australians-think-about-china-and-the-us/',
+    'query' => 'https://thediplomat.com/2026/12/philippines-reiterates-its-sabah-claim/',
 ]);
 
 $ch = curl_init('https://api.piloterr.com/v2/thediplomat/article?' . $params);
